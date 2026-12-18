@@ -909,6 +909,21 @@ The most unusual 5% of people (by out-of-fold Isolation Forest/LOF score) reoffe
 
 Additionally, contrary to what was expected, the score did not improve the model's predictions. Instead, both for isolation forest and lof, accuracy, f1 score, precision, recall, and roc-auc generally either slightly decrease or register higher standard deviation values.
 
+
+## Week 13
+
+
+Observing the results, the most important features are, both by permutation importance and by SHAP, in the same order, `priors_count` and `age`. SHAP does not register a third most important, while by permutation importance `age_cat` comes in third, though at almost neglectible values compared to the first two features.
+
+For person 2656, SHAP considers their age (58) to lower the probability of reoffending by 0.16, and their count of prior felonies (1) by 0.1, bringing the probability estimate to 0.213, compared to the average person in the dataset. The model rates them low risk mostly because they're older, and the short record lowers it further. LIME seems to agree, at least regarding these two features, giving -0.165 for age and -0.108 for number of priors, leading to a final estimate of 0.26 after considering the other features. 
+
+For person 9783, who is younger (23) and with a larger number of prior felonies (6), SHAP considers their age increases the probability of reoffending by 0.1, and prior felonies by 0.18, to a final probability of 0.744, while LIME says their young age increases the probability of reoffense by 0.181, and their high number of prior offenses by 0.325, for a probability of 0.83.
+
+For both people, both models agree on both the direction and influence ranking of the 2 most important features, though LIME also considers other factors not used by SHAP.
+
+As for LIME's fidelity, for person 2656, the R² is 0.20: the local linear model explains only a fifth of how the real model behaves around this person. The direction agrees with SHAP, but there's no reason to trust LIME's numbers here. For person 9783, the R² is 0.67, a more acceptable value, but the sizes still aren't reliable, as the 0.83 vs 0.74 gap shows.
+
+
 ## Project structure
 
 ```
